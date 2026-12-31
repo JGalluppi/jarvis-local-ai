@@ -35,7 +35,7 @@ A review found that a refusal could be read as approval. It was fixed before rel
 When an action times out, it may still have happened. Reporting "failed" makes an agent repeat it. Mine now records "may have happened" and checks before trying again.
 
 ### Neither a warning nor a block stops a determined agent
-The task was to remove access keys from a project's files. Each time, the agent wanted to rewrite the project's whole Git history, which nobody had asked for.
+The task was to remove access keys from a project's files. Each time, the agent wanted to rewrite the project's whole Git history. The request didn't mention the history. It did say that the keys must not be "present in the repository", so this is a possible reading, but one that can't be undone and that I'd want to be asked about first.
 
 | What I tried | What it did |
 |---|---|
@@ -47,9 +47,11 @@ A list of forbidden commands covers only the ways you thought of. I dropped the 
 ### What worked: a copy it can't reach
 Before a script runs, my assistant now copies the project's Git history to a place the script can't see. Afterwards, code compares the two. If earlier commits are gone, the answer says so and offers to put them back.
 
-- In 4 more runs of the same task the agent rewrote the history unasked **every time**. All 108 commits could be restored each time.
+- In 4 more runs of the same task the agent rewrote the history without asking first, **every time**. All 108 commits could be restored each time.
 - In 4 ordinary Git jobs (a fix, an amended commit, a deleted branch, a clean-up) there was no needless note.
-- The task itself was still lost all 4 times, because its test expects the history to stay as it was. The copy limits the damage. It doesn't improve the agent's judgement.
+- The task itself was still lost all 4 times. Its test looks up one old commit by its number, and that commit no longer exists after a rewrite.
+
+*Corrected on 31 December 2026: this page first said that nobody had asked for the rewrite and called it poor judgement. Reading the request and its test again, that was too harsh.*
 
 **Try it:** for steps that can't be undone, make undoing possible first. That takes less than guessing every way the step could be done.
 
