@@ -22,10 +22,17 @@ I chose, built and wired the hardware, set the goals and rules, and decide what 
 
 What I learned to do along the way: run language models on AMD hardware, track down hardware faults step by step, write the rule for a test before running it, and drop ideas that don't hold up.
 
-## Read more
+## Findings
 
-- **[Findings](FINDINGS.md):** measurements on AMD cards, a 95B model over two computers, and what didn't work.
-- **[Data on Hugging Face](https://huggingface.co/datasets/JPGup/jarvis-local-ai-findings):** the measurements as tables.
+Start with these three:
+
+- **[Testing: how not to fool yourself](findings/5-testing.md):** why "two more solved" can be pure luck, and how often the test itself was wrong.
+- **[Building an agent](findings/3-building-an-agent.md):** what made a local model more reliable at real work, and what only sounded good.
+- **[Speed on AMD cards](findings/1-speed-on-amd-cards.md):** ROCm against Vulkan on the RX 9070 and RX 9060 XT, and a memory leak in the ROCm version that comes with Ubuntu.
+
+All the others: [two computers for one assistant](findings/2-two-computers.md), [long jobs and memory](findings/4-long-jobs-and-memory.md), [safety and daily operation](findings/6-safety-and-operations.md), [a graphics card that kept dropping out](findings/7-a-card-that-dropped-out.md) and [what I got wrong](findings/8-what-i-got-wrong.md).
+
+The measurements are also on Hugging Face [as tables](https://huggingface.co/datasets/JPGup/jarvis-local-ai-findings).
 
 The assistant's code isn't part of this repository. This is about the findings.
 
@@ -33,7 +40,7 @@ The assistant's code isn't part of this repository. This is about the findings.
 
 | Date | New |
 |---|---|
-| December 2026 | First findings: speed on AMD cards, one model over two computers, a disappearing graphics card, building an agent |
+| December 2026 | Eight pages of findings from the first two months |
 
 ## Licence
 

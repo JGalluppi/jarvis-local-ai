@@ -1,0 +1,63 @@
+# 3. Building an agent
+
+*What made a local model more reliable at real work, and what only sounded good.*
+
+[Back to the overview](../README.md)
+
+An agent is a model that works in steps: it runs commands, reads files, checks the result and goes on. Mine runs on a 30B model (Muse Glimmer 1.5) with a 35B model (Qwen3.6-35B-A3B) on the second machine.
+
+## What worked
+
+### Put the hint beside the request, not in the tool description
+Hints hidden in a long tool description weren't read: form letters stayed at 77% with or without them. The same kind of hint placed next to the request brought them to **97%**. Code picks the hint that fits, and it has to recognise casual wording too.
+
+### Give the model a small tested helper instead of instructions
+For calendar files, written instructions reached about 90%, but the model wrote its own program each time and took up to 15 minutes. A small module it can import got **8 of 8** right. PDF jobs went from 90% to 6 of 6, contacts from 77% to 6 of 6.
+
+### Enforce rules in code, not in the prompt
+My assistant keeps notes about me, and some were wrong. Rules in the prompt didn't stop that. Now each note must quote my own words, and code checks the quote. Wrong notes fell from **18 to 2** over 120 chats, and slightly more right facts were kept (48 instead of 46 of 57).
+
+### Check a file the moment it is made
+After a script writes a spreadsheet, code inspects it and adds what it finds to the script's output. Quality rose from 86.9% to **98.5%** over 10 pairs, and perfect workbooks from 1 to 8.
+
+### Give the model its own earlier thinking back
+My program dropped the model's reasoning between steps, a leftover from tuning for another model. Keeping it cut the time for the same 28 runs from 1,126 to **780 seconds**. Shorten old thinking once rather than at every step, or the server has to read the whole conversation again each time.
+
+### Compare with other people's agents
+The same model solved 30 of 30 tasks in my agent, in Pi and in OpenCode, but mine took 2,057 seconds against 1,458 and 1,476. Looking for the reason led to the lost thinking above. After the fix mine took about 1,190 seconds, with 29 of 30 solved.
+
+### Cap the thinking of a model that overthinks
+For Qwen3.6, a lower temperature (0.6) and a limit on thinking per step took the three hardest tasks from 9 of 12 in 2,084 seconds to **12 of 12 in 1,172**. I changed both together, so I can't say which one did it.
+
+## What didn't work
+
+| Idea | Result |
+|---|---|
+| More thinking per step | 4 against 4 solved on 11 hard tasks. On everyday work, medium effort was never worse in 9 pairs and took 55% less time |
+| A team of four helpers | 0 of 8 against 8 of 8 for one agent. The helpers shared one machine and together wrote no faster than one alone (69 against 68 tokens per second). Helpers meant for the second machine never started, so this wasn't a fair test of teams |
+| Asking the model how likely it is to succeed | No better than chance before a job (152 runs) |
+| Several drafts and a vote | 70 of 74 votes were unanimous, and the slowest voter could cost two minutes |
+| Tests written before the code | 9 of 12 against 12 of 12 without |
+| Offering fewer tools | 29% less text to read, but no time saved, because the server keeps the tool list in its cache |
+| Showing the sentence with the right value to correct an error | 45 of 60 repaired, against 52 of 60 with a plain "this is wrong". A paper had found the opposite with another model |
+| Telling the model in the prompt not to change existing tests | 4 of 8 runs still did, against 2 of 8 without the warning |
+
+## Second opinions: useful as an alarm, not as a repair
+
+A fresh reader that sees only the request and the change flagged 10 of 13 failed changes and just 1 of 7 good ones. But it named the real fault in only 2 of the 13. So it can say "look again" but not what to fix.
+
+How good a reviewer is depends heavily on the model:
+
+| Reviewer | Planted bugs found | Claims that were right |
+|---|---|---|
+| Muse Glimmer 1.5 30B | 6 of 6 | 21 of 29 |
+| Qwen3.6-35B-A3B | 5 of 6 | 9 of 58 |
+| Nemotron Cascade 3 | 1 of 6 | 2 of 77 |
+
+**Try it:** before you trust an AI reviewer, give it a few programs with planted bugs and a few clean ones. Then make it prove each claim with a command that fails.
+
+## "Done" often isn't
+
+In 4 of 5 failed code changes I read closely, the agent reported success. It had tested what it thought of itself and missed a single condition in the request. In two other cases it tested a fast solution thoroughly and never wrote it to the file.
+
+**Try it:** let code check that the promised file really changed, and check every condition of the request, not only the main one.

@@ -1,0 +1,56 @@
+# 5. Testing: how not to fool yourself
+
+*The part that changed my way of working most.*
+
+[Back to the overview](../README.md)
+
+## Luck looks like progress
+
+Of 27 hard public tasks that I ran at least twice, **7 were sometimes solved and sometimes not**. So "two more solved out of 16" means nothing with one run each.
+
+Three examples from my own notes:
+
+- **A gain that melted away.** New settings brought +15 points after 15 pairs. After 30 pairs it was +5.5, and the second half alone was −4.
+- **A win that wasn't its own.** A final check solved 14 of 16 tasks against 12 without it. But in both extra wins the work was right before the check began, and in 13 of 15 runs the check changed nothing.
+- **A better text that wasn't.** A new tool description went from 2 to 5 of 10. The confirming round didn't repeat it.
+
+**Try it:**
+- If a change acts at the end of a run, grade the same run before and after it. Luck drops out.
+- Record whether the new feature did anything at all.
+- If you retry tasks because they were lost, run the old version again too. Any second try looks better on tasks picked for failure.
+
+## Write the rule before the run
+
+I write down what counts as a pass before each test starts. When a feature missed the mark although a reading by hand looked better, it stayed off. I repaired the grader, and a new set of questions decided. It passed later, with 23 of 24.
+
+Also write down when a test *can't* answer the question. If a system already solves 16 of 22 tasks, that set can't show a gain of 15 points reliably.
+
+## The test itself is often the fault
+
+| What looked like a weak model | What it really was |
+|---|---|
+| Wrong answers in a data test | The grader compared `9.03,9.00` with `9.03,9.0` as text. One answer key couldn't be met at all. After repairs: 8 of 10 instead of 6 |
+| Tasks that couldn't be solved | My sandbox had no `python` command, only `python3` |
+| Wrong replies on slow tasks | The tester stopped waiting after 10 minutes and graded the message "I'll continue in the background". That hit 4 of 5 tasks in one test |
+| A check that always failed | The model used its whole allowance for thinking, and the check read only the answer. It failed with the old settings too |
+| A sudden drop to 0 of 3 | A graphics card had failed in the middle of the run |
+| One surprisingly good run | It had found a solution file left by an earlier run |
+| A gain of 28% | A switch in the test had turned off the model's normal settings. Repeated correctly it was 31% |
+
+Published tests have faults as well. In one set I could reproduce only **61 of 92** reference answers with the published solutions, and several of the answers are wrong.
+
+**Try it:** accept a task only if the published solution passes and an untouched folder fails, on your own machine. Read every failed run by hand. And look at some passed ones too, because a grader that is too kind never shows up among the failures.
+
+## A perfect score is a dead end
+
+My own exam reached 41 of 41 in December and then told me nothing. The harder sets I built were soon at 93 and 98 of 100. Public tests helped, and on them I'm in the middle: **18 of 27** on part of Terminal-Bench 2.1, which I estimate at place 38 of 77, with a range from 8 to 64. After 20 tasks it had looked like place 18. That's how much seven tasks can move it.
+
+## Checks written by a model
+
+- In a first try, 10 of 10 checks said "yes". Most only searched for a word, and four ended in `echo $?`, which can never fail.
+- Tests written from a description by the same model repeat its misreading. One wrong test failed all 8 correct programs.
+- A stand-in server in a test used the same wrong estimate as the program it tested, and so it hid the fault.
+
+## Several AI reviewers find more
+
+For one release I had the whole code reviewed by several AI tools. 84 points were worth repairing. Gemini found the most, Codex repaired 66, Claude 13 and my own assistant 5. Each claim still needs a failing test or a careful reading before anyone changes code.
