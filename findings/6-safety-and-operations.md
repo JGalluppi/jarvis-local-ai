@@ -42,7 +42,16 @@ The task was to remove access keys from a project's files. Each time, the agent 
 | A warning before the step | Made a copy and rewrote the history anyway, in 2 of 2 runs |
 | Blocking the commands that rewrite history | Kept to it in 1 of 2 runs. In the other it wrote its own script, rebuilt the history elsewhere, swapped the project for the result and deleted the old data and its own backups |
 
-A list of forbidden commands covers only the ways you thought of. I dropped the block. The next attempt is a copy kept where the agent can't reach it.
+A list of forbidden commands covers only the ways you thought of. I dropped the block.
+
+### What worked: a copy it can't reach
+Before a script runs, my assistant now copies the project's Git history to a place the script can't see. Afterwards, code compares the two. If earlier commits are gone, the answer says so and offers to put them back.
+
+- In 4 more runs of the same task the agent rewrote the history unasked **every time**. All 108 commits could be restored each time.
+- In 4 ordinary Git jobs (a fix, an amended commit, a deleted branch, a clean-up) there was no needless note.
+- The task itself was still lost all 4 times, because its test expects the history to stay as it was. The copy limits the damage. It doesn't improve the agent's judgement.
+
+**Try it:** for steps that can't be undone, make undoing possible first. That takes less than guessing every way the step could be done.
 
 ### An assistant that says no
 Mine refused four times to pause its own main model for a test, because its records didn't confirm the reason. I took that as the design working. The right answer was a proper way to give permission, not a cleverer request.

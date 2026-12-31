@@ -42,6 +42,12 @@ For Qwen3.6, a lower temperature (0.6) and a limit on thinking per step took the
 | Showing the sentence with the right value to correct an error | 45 of 60 repaired, against 52 of 60 with a plain "this is wrong". A paper had found the opposite with another model |
 | Telling the model in the prompt not to change existing tests | 4 of 8 runs still did, against 2 of 8 without the warning |
 
+## Is my agent program the weak point?
+
+I gave 12 hard public tasks to Pi, another agent program, with exactly the same local model. Pi solved 7. The stored runs of my own agent averaged 2.8, which looked like a clear answer.
+
+It wasn't. Half of those tasks were on the list *because* my agent had lost them. A fresh run on the same 12 solved 6. With 7 against 6 from one run each, the agent program isn't what holds the model back, and I copied nothing.
+
 ## Second opinions: useful as an alarm, not as a repair
 
 A fresh reader that sees only the request and the change flagged 10 of 13 failed changes and just 1 of 7 good ones. But it named the real fault in only 2 of the 13. So it can say "look again" but not what to fix.

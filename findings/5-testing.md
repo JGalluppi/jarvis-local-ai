@@ -53,6 +53,20 @@ My own exam reached 41 of 41 in December and then told me nothing. The harder se
 - Tests written from a description by the same model repeat its misreading. One wrong test failed all 8 correct programs.
 - A stand-in server in a test used the same wrong estimate as the program it tested, and so it hid the fault.
 
+## Test a safety net with random damage
+
+The copy of a project's Git history ([page 6](6-safety-and-operations.md)) passed its own 8-run trial. Then came the harder looks:
+
+| Check | What it still found |
+|---|---|
+| Reviews by my own assistant | 4 real faults. One: the copy could be damaged by overwriting the original |
+| Three rounds of review by Gemini | 21 of 24 points were worth repairing. One: two scripts at the same time could lose the copy |
+| Random Git work, compared with an independent check | A loss it didn't notice, because of an outdated entry in one of Git's own files |
+
+After the repairs I ran 4,000 more random cases with about 2,200 real losses. **None was missed.** There were 8 needless notes and 4 faulty copies. Two of those came from projects the test had already damaged, one led to another repair, and one I didn't trace.
+
+**Try it:** for anything that protects data, let a script do random damage and let a second, simpler program decide what was really lost. Do it before the first real use.
+
 ## Several AI reviewers find more
 
 For one release I had the whole code reviewed by several AI tools. 84 points were worth repairing. Gemini found the most, Codex repaired 66, Claude 13 and my own assistant 5. Each claim still needs a failing test or a careful reading before anyone changes code.
