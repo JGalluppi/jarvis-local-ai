@@ -33,6 +33,7 @@ Also write down when a test *can't* answer the question. If a system already sol
 | Tasks that couldn't be solved | My sandbox had no `python` command, only `python3` |
 | Wrong replies on slow tasks | The tester stopped waiting after 10 minutes and graded the message "I'll continue in the background". That hit 4 of 5 tasks in one test |
 | A check that always failed | The model used its whole allowance for thinking, and the check read only the answer. It failed with the old settings too |
+| A task lost in every single run | The published test moves a file out of the work folder. I had mounted that folder from outside, and a move across a mount fails. Even the published solution scored 0 with the mount and passed without it |
 | A sudden drop to 0 of 3 | A graphics card had failed in the middle of the run |
 | One surprisingly good run | It had found a solution file left by an earlier run |
 | A gain of 28% | A switch in the test had turned off the model's normal settings. Repeated correctly it was 31% |
@@ -48,6 +49,7 @@ My own exam reached 41 of 41 in December and then told me nothing. The harder se
 ## Checks written by a model
 
 - In a first try, 10 of 10 checks said "yes". Most only searched for a word, and four ended in `echo $?`, which can never fail.
+- Less thinking gave more. With little thinking the model wrote 5 to 7 checks in 32 to 45 seconds, and most of them really ran the work. With normal thinking it had written none after 4 minutes.
 - Tests written from a description by the same model repeat its misreading. One wrong test failed all 8 correct programs.
 - A stand-in server in a test used the same wrong estimate as the program it tested, and so it hid the fault.
 

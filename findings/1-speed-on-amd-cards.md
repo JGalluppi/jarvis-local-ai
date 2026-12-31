@@ -56,6 +56,15 @@ A small draft model guesses the next words and the big model checks them.
 
 **Copying from the prompt** can beat both when a model edits existing code: 74 became 461 in one test. A later look at real agent work predicted a gain of only about 4%.
 
+I later tried to improve on 8 guesses and found nothing better. This is the speed compared with my setting, averaged over five kinds of text, one run each:
+
+| Setting | One request | Four at once |
+|---|---|---|
+| Up to 4 guesses, stopping early when unsure | 0.73 | 0.81 |
+| Up to 8 guesses, stopping early when unsure | 1.07 | 0.91 |
+| Smaller draft file, up to 8 guesses | 0.92 | 0.93 |
+| Smaller draft file, up to 4 guesses, stopping early when unsure | 0.95 | 1.05 |
+
 ## Smaller files weren't faster, and a finer one wasn't better
 
 | Test | Result |
@@ -67,6 +76,8 @@ A small draft model guesses the next words and the big model checks them.
 What helped the slower cards was a model with few active parameters: Qwen3.6-35B-A3B uses only 3 of its 35 billion for each word.
 
 ## Settings that cost me hours
+
+**Reading pictures on the processor held up everyone.** My main model's picture part (2 GB) ran on the processor to save graphics memory, a setting left over from an earlier model. While it read a picture, the server answered nobody else. On the graphics cards the same six pictures took 13 instead of 177 seconds, all six still read correctly, and text was as fast as before (98.9 against 98.7 tokens per second). It leaves at least 1.2 GB free per card. If you start llama.cpp with `--no-mmproj-offload`, check whether you still need it.
 
 **Context checkpoints live in the computer's memory.** The server froze 25 seconds into a test because its default of 32 per slot hit my memory limit. `--cache-ram 0` doesn't limit them; `--ctx-checkpoints 4` brought the peak from 3.3 to 1.8 GB. Turning them off entirely halved the speed of tool calls (47 against 94 per 100 seconds).
 

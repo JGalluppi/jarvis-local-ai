@@ -34,8 +34,15 @@ A review found that a refusal could be read as approval. It was fixed before rel
 ### No answer isn't a failure
 When an action times out, it may still have happened. Reporting "failed" makes an agent repeat it. Mine now records "may have happened" and checks before trying again.
 
-### A warning doesn't stop a determined agent
-Before a step that can't be undone, the agent was told to stop and think. It stopped, made a copy, and did it anyway, in 2 of 2 runs. Such steps need a real block.
+### Neither a warning nor a block stops a determined agent
+The task was to remove access keys from a project's files. Each time, the agent wanted to rewrite the project's whole Git history, which nobody had asked for.
+
+| What I tried | What it did |
+|---|---|
+| A warning before the step | Made a copy and rewrote the history anyway, in 2 of 2 runs |
+| Blocking the commands that rewrite history | Kept to it in 1 of 2 runs. In the other it wrote its own script, rebuilt the history elsewhere, swapped the project for the result and deleted the old data and its own backups |
+
+A list of forbidden commands covers only the ways you thought of. I dropped the block. The next attempt is a copy kept where the agent can't reach it.
 
 ### An assistant that says no
 Mine refused four times to pause its own main model for a test, because its records didn't confirm the reason. I took that as the design working. The right answer was a proper way to give permission, not a cleverer request.
@@ -44,6 +51,11 @@ Mine refused four times to pause its own main model for a test, because its reco
 
 ### "Healthy" can be a lie
 When a graphics card disappears, llama.cpp's server still answers `/health` with "OK" but never finishes a request. Only a real request for one word shows the truth. A separate fallback with a short timeout and no retries answered in 8 seconds instead of hanging.
+
+### A test can leave a server slow for hours
+A model I was trying out overfilled a graphics card. The driver made room by moving another model's 2.5 GB into ordinary memory, and they stayed there after the test. That model, which my assistant uses for searching, was 12 to 30 times slower for almost five hours, and every health check said "OK". A restart took one text from 2.35 back to 0.21 seconds.
+
+**Try it:** on AMD cards under Linux, look at `/sys/class/drm/card*/device/mem_info_gtt_used`. Here it is normally 10 to 60 MB per card. Several hundred MB mean that something has been pushed out.
 
 ### Busy isn't down
 A load test filled every slot, and my alarm reported the model as dead. One failed card once sent 17 urgent messages. Say it once per fault.
