@@ -53,6 +53,21 @@ My own exam reached 41 of 41 in December and then told me nothing. The harder se
 - Tests written from a description by the same model repeat its misreading. One wrong test failed all 8 correct programs.
 - A stand-in server in a test used the same wrong estimate as the program it tested, and so it hid the fault.
 
+## Choosing between two attempts is the hard part
+
+Letting the agent try a task twice sounds like an easy win. It does solve more, but only if something can tell which attempt is right.
+
+| How the better attempt was chosen | Result where exactly one attempt was right |
+|---|---|
+| Two local models as judges, on 61 stored pairs | 50% and 52% right on the 42 pairs that mattered. A coin does the same |
+| "The one that finished by itself", where the other ran out of time | 17 of 19 right |
+| Checks written from the request alone, first trial | 8 of 10 right, but those ten came from only three different tasks |
+| The same checks on 20 tasks never used before | **2 of 5 right** |
+
+On those 20 new tasks a single attempt solved 67.5% on average. At least one of the two was right in 80%, and the chosen one in 65%. So the second attempt found solutions, and the choice threw them away again. The feature stays off.
+
+**Try it:** count different tasks, not runs. Eight of ten on three tasks says little about a fourth.
+
 ## Test a safety net with random damage
 
 The copy of a project's Git history ([page 6](6-safety-and-operations.md)) passed its own 8-run trial. Then came the harder looks:

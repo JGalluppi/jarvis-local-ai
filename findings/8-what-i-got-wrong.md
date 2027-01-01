@@ -13,6 +13,7 @@
 | The main model waits for the second machine 43% of the time | Measured properly it was 26% in the worst case |
 | A few overlong thoughts eat almost half the time, so a limit saves a lot | A limit of 4,000 tokens would save at most about 10% |
 | New settings bring 15 points | After twice as many runs it was 5.5, within luck |
+| My checks pick the better of two attempts, 8 times out of 10 | On 20 new tasks they were right in 2 of 5 cases. The first ten came from only three tasks |
 | My perfect exam shows a strong assistant | Public tests put it in the middle of the field |
 
 **The pattern:** most of these came from one run, one quiet day, or two things that happened at the same time. What helped was changing one thing at a time, writing the rule down first, and running it again.

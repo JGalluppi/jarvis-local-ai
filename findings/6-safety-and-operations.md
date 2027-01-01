@@ -55,6 +55,13 @@ Before a script runs, my assistant now copies the project's Git history to a pla
 
 **Try it:** for steps that can't be undone, make undoing possible first. That takes less than guessing every way the step could be done.
 
+### The check and the decision must read a text the same way
+My assistant may not save a task that contains an address inside my home network if that address came from a web page. One piece of code looked for addresses when the task was saved. Another decided later which addresses the task had named. They read text slightly differently, and a comma after the address was enough to get past the first and still count for the second. I have no sign that this was ever used.
+
+I repaired the cases I knew, and an AI reviewer found more, twice in a row. What ended it was a different repair: both places now use the same function, so an address the check didn't see can't be trusted later.
+
+**Try it:** look for places where one piece of code checks something and another reads it again. Let the second use the result of the first. And have someone else review repairs to protective code: of ten points raised about mine, all ten were worth repairing.
+
 ### An assistant that says no
 Mine refused four times to pause its own main model for a test, because its records didn't confirm the reason. I took that as the design working. The right answer was a proper way to give permission, not a cleverer request.
 

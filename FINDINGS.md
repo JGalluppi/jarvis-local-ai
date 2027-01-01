@@ -13,4 +13,4 @@ What I learned from running AI models on four AMD graphics cards in two mini PCs
 | [5. Testing](findings/5-testing.md) | How luck and faulty tests look like progress |
 | [6. Safety and daily operation](findings/6-safety-and-operations.md) | Hidden commands, a deletion of 240 GB, servers that only look healthy |
 | [7. A graphics card that kept dropping out](findings/7-a-card-that-dropped-out.md) | What happened, how I narrowed it down, what seems to work |
-| [8. What I got wrong](findings/8-what-i-got-wrong.md) | Eight conclusions that a better test overturned |
+| [8. What I got wrong](findings/8-what-i-got-wrong.md) | Nine conclusions that a better test overturned |
