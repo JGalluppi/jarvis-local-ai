@@ -38,7 +38,7 @@ With 7.2.4 it later served 1,979 requests with flat memory. The same fault is re
 
 **Try it:** you don't have to replace the system's ROCm. Put the 7.2.4 libraries in a private folder and point only the model server at them with `LD_LIBRARY_PATH`.
 
-## Drafting ahead: great for one request, costly for several
+## Drafting ahead: great for one request, mixed for several
 
 A small draft model guesses the next words and the big model checks them.
 
@@ -50,9 +50,22 @@ A small draft model guesses the next words and the big model checks them.
 | Qwen4-35B-A3B with MTP | **123** | 88 | 131 |
 
 - Code gains most, because it's easier to guess.
-- With several requests at once, drafting costs speed.
+- With several requests at once, drafting cost speed with these two models.
 - Going from 8 to 15 guesses brought nothing.
 - MTP left only 369 MB free on one of the 16 GB cards.
+
+### On the second machine it helps both ways
+
+For Qwen3.6-35B-A3B on two RX 9060 XT 16 GB I tried two public DFlash2 draft files. This one gained even with four requests at once. Average over five kinds of text, one run per setting, tokens per second:
+
+| Setting | One request | Four at once |
+|---|---|---|
+| No draft model | 57 | 102 |
+| `dflash2-r3-soup` Q4_0, up to 4 guesses | 101 | **124** |
+| `dflash2-r3-soup` Q4_0, up to 7 guesses | 94 | 113 |
+| `DFlash2` Q8_0, up to 7 guesses | **102** | 119 |
+
+I use the first one. It gained most while the model was thinking (58 to 130) and least with plain prose (57 to 87). At least 1 GB stayed free on each card. The settings are `--spec-type draft-dflash2 --spec-draft-n-max 4 --spec-draft-p-min 0`, with the draft on the second card.
 
 **Copying from the prompt** can beat both when a model edits existing code: 74 became 461 in one test. A later look at real agent work predicted a gain of only about 4%.
 

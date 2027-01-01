@@ -68,6 +68,18 @@ On those 20 new tasks a single attempt solved 67.5% on average. At least one of 
 
 **Try it:** count different tasks, not runs. Eight of ten on three tasks says little about a fourth.
 
+### Comparing instead of choosing
+
+So I tried something else: a third run gets the files and the records of both attempts, settles every difference between them and repairs the chosen one. I tested it on 15 stored pairs by replaying the recorded commands of each attempt in a fresh container, which is much cheaper than solving the tasks again.
+
+| 15 stored pairs, at most 15 minutes for the third run | Glimmer 30B | Qwen3.6-35B-A3B |
+|---|---|---|
+| Chosen attempt wrong, repaired | 3 of 5 | 2 of 5 |
+| Chosen attempt right, broken | 1 of 10 | 0 of 10 |
+| Right in the end (before: 10 of 15) | 12 | 12 |
+
+That's promising and no more: three of the pairs come from the same task, and I had looked at these tasks before. The trial on 18 new tasks decides.
+
 ## Test a safety net with random damage
 
 The copy of a project's Git history ([page 6](6-safety-and-operations.md)) passed its own 8-run trial. Then came the harder looks:

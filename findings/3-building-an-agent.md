@@ -29,6 +29,10 @@ The same model solved 30 of 30 tasks in my agent, in Pi and in OpenCode, but min
 ### Cap the thinking of a model that overthinks
 For Qwen3.6, a lower temperature (0.6) and a limit on thinking per step took the three hardest tasks from 9 of 12 in 2,084 seconds to **12 of 12 in 1,172**. I changed both together, so I can't say which one did it.
 
+There is a floor, though. Weeks later I measured that on the second machine 60% of all the text Qwen3.6 wrote was thinking that ran into the limit of 5,000 tokens per step and was cut off. It looked like pure waste, so I cut the limit to 1,500. One small coding job finished in 359 seconds instead of 927, but three of the first four ran out of time, one of which it had solved before. With short thoughts the model took many more small steps and didn't arrive. The limit is back at 5,000.
+
+**Try it:** when you shorten the thinking, count finished jobs, not seconds per step.
+
 ## What didn't work
 
 | Idea | Result |
