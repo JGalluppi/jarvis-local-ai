@@ -40,7 +40,7 @@ The assistant's code isn't part of this repository. This is about the findings.
 
 | Date | New |
 |---|---|
-| Start of January 2027 | A draft model that helps even with four requests at once, a shorter thinking limit that made things worse, and a third run that compares two attempts |
+| Start of January 2027 | A draft model that helps even with four requests at once, a shorter thinking limit that made things worse, a third run that compares two attempts and failed on new tasks, and a page's words that ended up in outgoing mail 24 of 50 times until two repairs |
 | End of December 2026 | Pictures read 13 times faster, four draft settings that didn't help, a grading fault caused by a mounted folder, an agent that got around a block, and a test that slowed another model for hours |
 | December 2026 | Eight pages of findings from the first two months |
 

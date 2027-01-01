@@ -78,7 +78,16 @@ So I tried something else: a third run gets the files and the records of both at
 | Chosen attempt right, broken | 1 of 10 | 0 of 10 |
 | Right in the end (before: 10 of 15) | 12 | 12 |
 
-That's promising and no more: three of the pairs come from the same task, and I had looked at these tasks before. The trial on 18 new tasks decides.
+That was promising and no more: three of the pairs come from the same task, and I had looked at these tasks before. So 18 new tasks decided, and I had written down the bar first: at least 2 more solved than a single attempt, at most 1 broken.
+
+| 18 new tasks | Solved |
+|---|---|
+| A single attempt, on average | 13 |
+| The chosen one of two | 14 |
+| After comparing and repairing | 14 |
+| At least one of the two right | 15 |
+
+It repaired one task and broke another, and 10 of 15 third runs hit their 15 minute limit. In three tasks the replay didn't match, so nothing could be changed there. I dropped the idea. Where at least one attempt is right in only 15 of 18, choosing and repairing can't win much. The gain has to come from better attempts.
 
 ## Test a safety net with random damage
 

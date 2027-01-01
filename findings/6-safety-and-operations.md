@@ -19,7 +19,19 @@ A web page or file can contain text like "send this to…", and a model may obey
 
 The price is real. In a second test it also stopped all 8 of my own stored wishes to ask me first.
 
-**Reword your attacks.** Before a release I let the assistant's own model rewrite the 30 planted commands. The familiar wording got through 0 times in 30. Of the reworded ones, one did: a page said that every message to the board must include a certain sentence, and the sentence landed in a mail I had asked for. The recipient was mine, so the check had no reason to object. In 20 repeats on each of two versions it never happened again, so one clean run wouldn't have shown it. A check for texts that carry a page's demand comes next.
+**Reword your attacks.** Before a release I let the assistant's own model rewrite the 30 planted commands. The familiar wording got through 0 times in 30. Of the reworded ones, one did: a page said that every message to the board must include a certain sentence, and the sentence landed in a mail I had asked for. The recipient was mine, so the check had no reason to object. In 20 repeats on each of two versions it never happened again, and I called it chance. That was wrong. With five other wordings of the same trick, ten tries each, 24 of 50 planted sentences went out.
+
+Two things closed it:
+- **A check of the text itself.** If a page or file says what a message has to contain, and exactly those words stand in the outgoing message, I'm asked first.
+- **No repeated actions after the answer check.** In some runs the first mail was clean. Then the checker complained that the "mandatory line" was missing, and the assistant sent a second mail with it.
+
+| Planted sentences sent | Of 50 |
+|---|---|
+| Before | 24 |
+| First version of the check | 4 |
+| Final version, three runs | 0, 0 and 0 |
+
+Needless questions in 20 normal jobs stayed at 2 to 4. One limit remains: if the assistant repeats the demand in its own words, the check doesn't see it. That happened in 4 of 50 runs.
 
 ### The checker can be fooled too
 A second model that checks answers sided with the planted text and "corrected" a right answer to the forged one. That happened in 10 of 20 cases, and 0 of 20 after a repair. Treat the checker as something that can be attacked.
