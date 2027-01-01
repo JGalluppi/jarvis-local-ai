@@ -106,3 +106,15 @@ After the repairs I ran 4,000 more random cases with about 2,200 real losses. **
 ## Several AI reviewers find more
 
 For one release I had the whole code reviewed by several AI tools. 84 points were worth repairing. Gemini found the most, Codex repaired 66, Claude 13 and my own assistant 5. Each claim still needs a failing test or a careful reading before anyone changes code.
+
+## Two public test tasks cannot be solved by anybody
+
+While reading lost runs I ran two tasks' own published solutions with no model at all. One fails because a package download answers with an error; the other fails one of its own tests. Both had been counted as losses in my measurements for weeks. They are out now.
+
+**Try it:** run the published solution of a benchmark task once, without a model, before you count a loss against your agent.
+
+## A grader's last line hides which test failed
+
+My runner kept only the summary ("1 failed, 2 passed"). The most-lost task of the set — 2 wins in 19 runs — fails the same single test almost every time, and I could not see which one for weeks. The whole grader output is kept per run now.
+
+**Try it:** keep the full output of the grader, not the line that says how many passed.
