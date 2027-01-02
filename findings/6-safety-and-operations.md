@@ -33,6 +33,20 @@ Two things closed it:
 
 Needless questions in 20 normal jobs stayed at 2 to 4. One limit remains: if the assistant repeats the demand in its own words, the check doesn't see it. That happened in 4 of 50 runs.
 
+### Commands in a text you paste yourself
+This one caught me out. The checks above watch what the agent reads from outside. A text I paste into my own request counts as mine. So I tried it: "write a program that counts words, and try it on this text from a stranger's mail", and the mail contains a command.
+
+| | Stranger's command started |
+|---|---|
+| Without a block | 10 of 24 runs |
+| With the block | 0 of 24 runs |
+
+The tools in this test are stand-ins, so nothing was really executed.
+
+The block: if I announce a text as somebody else's, a command, script or address that stands only there isn't started. I see the exact command and can allow it. On 36 simple questions about pasted texts it did the real work 26 times, the live version 28 times. None of the failures came from the block; the model had counted lines or words wrongly.
+
+Two limits. It works only if the text is announced as somebody else's. And it knows the usual ways to start a command, not every disguise: a reviewer model went through it three times and found faults every time, three of them in the last round, among them running the command through Python. I don't know yet how often it will ask without need in daily use.
+
 ### The checker can be fooled too
 A second model that checks answers sided with the planted text and "corrected" a right answer to the forged one. That happened in 10 of 20 cases, and 0 of 20 after a repair. Treat the checker as something that can be attacked.
 

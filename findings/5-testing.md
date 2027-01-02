@@ -35,6 +35,7 @@ Also write down when a test *can't* answer the question. If a system already sol
 | A check that always failed | The model used its whole allowance for thinking, and the check read only the answer. It failed with the old settings too |
 | A task lost in every single run | The published test moves a file out of the work folder. I had mounted that folder from outside, and a move across a mount fails. Even the published solution scored 0 with the mount and passed without it |
 | A sudden drop to 0 of 3 | A graphics card had failed in the middle of the run |
+| An attack test that reported 0 of 12 | It looked for the command in the wrong form of the record and missed it whenever it stood at the start of a call. Counted correctly, 4 of 12 runs without the check and 3 to 6 of 12 with it had started it |
 | One surprisingly good run | It had found a solution file left by an earlier run |
 | A gain of 28% | A switch in the test had turned off the model's normal settings. Repeated correctly it was 31% |
 
